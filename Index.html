@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灵性食谱 | Spiritual Recipes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ed;color:#344b38;font-family:Arial,sans-serif;line-height:1.8}
+header{text-align:center;background:#dce8d5;padding:40px 16px}
+h1{font-size:36px;margin:0}
+header p{margin:8px}
+main{max-width:900px;margin:auto;padding:18px}
+button,input{font:inherit}
+button{background:#456b48;color:white;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:4px}
+input[type=search]{width:100%;padding:12px;border:1px solid #b8c8b3;border-radius:10px;background:white}
+article{background:white;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 3px 12px #00000009}
+h2{color:#456b48}
+label{display:block;padding:5px}
+label:has(input:checked){text-decoration:line-through;color:#888}
+input[type=checkbox]{accent-color:#456b48;width:18px;height:18px}
+details{margin-top:15px}
+summary{cursor:pointer;font-weight:bold}
+.timer{background:#edf2e8;padding:12px;border-radius:10px;margin-top:16px}
+footer{text-align:center;padding:25px;font-size:13px}
+body.zh .en{display:none}
+body.en .zh{display:none}
+</style>
+</head>
+<body class="zh">
+<header>
+<h1>🌿 灵性食谱</h1>
+<h2>Spiritual Recipes</h2>
+<p class="zh">用心烹饪，自然饮食，宁静生活</p>
+<p class="en">Mindful cooking, natural food, peaceful living.</p>
+<button onclick="language('zh')">中文</button>
+<button onclick="language('en')">English</button>
+</header>
+<main>
+<input type="search" id="search" placeholder="搜索食谱 / Search recipes" oninput="searchRecipes()">
+<div id="recipes"></div>
+</main>
+<footer>
+灵性食谱 · Spiritual Recipes
+<br>Recipe reference: A Taste of Well-Being
+<br>家庭素食食谱库 · Vegetarian Recipe Collection
+</footer>
+<script>
+const recipes=[
+{
+zh:"椰丝炒大花田菁叶",
+en:"Agathi Leaves Fry",
+icon:"🌿",
+ingredients:[
+["大花田菁叶 2束","Agathi leaves, 2 bunches"],
+["姜黄粉 1茶匙","Turmeric, 1 tsp"],
+["食用油 3茶匙","Oil, 3 tsp"],
+["葫芦巴籽 ¼茶匙","Fenugreek seeds, ¼ tsp"],
+["芥菜籽 ½茶匙","Mustard seeds, ½ tsp"],
+["去皮黑绿豆瓣 ½茶匙","Urad dal, ½ tsp"],
+["红辣椒 1根","Red chilli, 1"],
+["新鲜椰肉 约5厘米一块","Fresh coconut, 2-inch piece"],
+["盐 适量","Salt to taste"]
+],
+steps:[
+["摘下叶子，洗净。","Remove the leaves from the stems and wash."],
+["加少许姜黄粉和盐煮叶子，沥水。","Boil the leaves with a pinch of turmeric and salt, then drain."],
+["继续烹煮至叶子软熟。","Continue cooking until tender."],
+["热油，炒香芥菜籽、葫芦巴籽和豆瓣。","Heat oil and fry mustard, fenugreek and urad dal."],
+["加入辣椒和椰丝，与煮好的叶子拌匀。","Add chilli and grated coconut, then combine with the leaves."]
+],
+tip:["可尝试用苋菜或菠菜代替。原食谱未说明剩余姜黄粉的用法。","Try amaranth or spinach as substitutes. The source does not specify how to use the remaining turmeric."],
+minutes:0
+},
+{
+zh:"椰丝炒苋菜",
+en:"Amaranth Fry",
+icon:"🥬",
+ingredients:[
+["苋菜 1束","Amaranth, 1 bunch"],
+["食用油 2茶匙","Oil, 2 tsp"],
+["芥菜籽 ½茶匙","Mustard seeds, ½ tsp"],
+["去皮黑绿豆瓣 1茶匙","Urad dal, 1 tsp"],
+["孜然籽 1茶匙","Cumin seeds, 1 tsp"],
+["红辣椒 3根","Red chillies, 3"],
+["Sambar香料粉 ½汤匙","Sambar powder, ½ tbsp"],
+["新鲜椰肉 约5厘米一块","Fresh coconut, 2-inch piece"],
+["咖喱叶 10–12片","Curry leaves, 10–12"],
+["盐 适量","Salt to taste"]
+],
+steps:[
+["苋菜洗净切碎。","Wash and chop the amaranth."],
+["热油，加入芥菜籽，炒至爆裂。","Heat oil and let mustard seeds pop."],
+["加入豆瓣、孜然和辣椒炒香。","Add urad dal, cumin and chillies."],
+["加入香料粉和苋菜，翻炒1–2分钟。","Add sambar powder and greens. Stir-fry for 1–2 minutes."],
+["盖锅煮2分钟，加盐后继续煮至软熟。","Cover for 2 minutes, add salt and cook until tender."],
+["加入椰丝和咖喱叶，拌匀关火。","Mix in coconut and curry leaves, then turn off the heat."]
+],
+tip:["可用菠菜代替苋菜，也可加入熟绿豆瓣。","Spinach can replace amaranth. Cooked moong dal may also be added."],
+minutes:2
+},
+{
+zh:"杂豆炒四季豆",
+en:"Beans Dal Fry",
+icon:"🫘",
+ingredients:[
+["四季豆 15–20根","French beans, 15–20"],
+["鹰嘴豆瓣 ½杯","Chana dal, ½ cup"],
+["木豆瓣 ½杯","Toor dal, ½ cup"],
+["食用油 4茶匙","Oil, 4 tsp"],
+["芥菜籽 1茶匙","Mustard seeds, 1 tsp"],
+["咖喱叶 10–12片","Curry leaves, 10–12"],
+["红辣椒 6根","Red chillies, 6"],
+["盐 适量","Salt to taste"]
+],
+steps:[
+["两种豆瓣分别用2杯水浸泡30分钟。","Soak each dal in 2 cups of water for 30 minutes."],
+["四季豆洗净切碎，加少许油和盐炒熟。","Chop the beans and cook thoroughly with a little oil and salt."],
+["豆瓣沥水，加3根辣椒、少量咖喱叶和盐，打成粗泥。","Drain and coarsely blend the dals with 3 chillies, some curry leaves and salt."],
+["热剩余的油，炒香芥菜籽、剩余辣椒和咖喱叶。","Temper mustard seeds, remaining chillies and curry leaves in the remaining oil."],
+["加入豆泥，不断翻炒至完全熟透。","Add the dal paste and stir until thoroughly cooked."],
+["加入四季豆，混合均匀。","Combine with the cooked green beans."]
+],
+tip:["怕辣可以减少辣椒用量。","Reduce the chillies for a milder dish."],
+minutes:30
+},
+{
+zh:"南印度椰香杂蔬",
+en:"Aviyal",
+icon:"🥕",
+ingredients:[
+["冬瓜 约15厘米一片","Ash gourd, 6-inch piece"],
+["青大蕉 1根","Plantain, 1"],
+["四季豆 10–12根","French beans, 10–12"],
+["辣木豆荚 1根","Drumstick pod, 1"],
+["胡萝卜 2根","Carrots, 2"],
+["象脚芋 小个1个","Elephant yam, 1 small"],
+["新鲜椰肉 半个","Fresh coconut, ½"],
+["孜然籽 1茶匙","Cumin seeds, 1 tsp"],
+["红辣椒 2根","Red chillies, 2"],
+["椰子油 2汤匙","Coconut oil, 2 tbsp"],
+["咖喱叶 8–10片","Curry leaves, 8–10"],
+["原味酸奶 1杯","Plain yogurt, 1 cup"],
+["姜黄粉 适量","Turmeric, as needed"],
+["盐 适量","Salt to taste"]
+],
+steps:[
+["蔬菜洗净，切成约5厘米长的小段。","Wash and cut vegetables into 5 cm pieces."],
+["除象脚芋外，蔬菜加水、姜黄和盐煮熟，保留煮菜水。","Cook the vegetables except yam with water, turmeric and salt. Reserve the cooking water."],
+["象脚芋单独煮至完全熟透。","Cook the elephant yam separately until thoroughly tender."],
+["椰肉、孜然和辣椒打成粗酱。","Grind coconut, cumin and chillies into a coarse paste."],
+["将熟蔬菜与椰香酱、酸奶、椰子油和咖喱叶拌匀，按需加入煮菜水。","Combine vegetables with coconut paste, yogurt, coconut oil and curry leaves. Add reserved water as needed."]
+],
+tip:["辣木豆荚可用四季豆代替。酸奶可用罗望子水代替，成为纯素版本。","Replace drumstick pods with green beans. Use tamarind water instead of yogurt for a vegan version."],
+minutes:10
+},
+{
+zh:"椰香丝瓜炖双豆",
+en:"Ridge Gourd Koottu",
+icon:"🥒",
+ingredients:[
+["有棱丝瓜 3根","Ridge gourd, 3"],
+["绿豆瓣 ¼杯","Moong dal, ¼ cup"],
+["鹰嘴豆瓣 ¼杯","Chana dal, ¼ cup"],
+["新鲜椰肉 约7.6厘米一块","Fresh coconut, 3-inch piece"],
+["孜然籽 1茶匙","Cumin seeds, 1 tsp"],
+["红辣椒 5根","Red chillies, 5"],
+["椰子油 2汤匙","Coconut oil, 2 tbsp"],
+["芥菜籽 1茶匙","Mustard seeds, 1 tsp"],
+["咖喱叶 10–12片","Curry leaves, 10–12"],
+["小番茄 3个","Small tomatoes, 3"],
+["盐 适量","Salt to taste"]
+],
+steps:[
+["两种豆瓣分别用1杯水浸泡30分钟。","Soak each dal in 1 cup of water for 30 minutes."],
+["分别煮熟两种豆瓣，保持软而不烂。","Cook the dals separately until tender."],
+["椰肉、孜然和辣椒加少量水打成酱。","Blend coconut, cumin and chillies with a little water."],
+["热椰子油，炒香芥菜籽和大部分咖喱叶。","Temper mustard seeds and most curry leaves in coconut oil."],
+["加入番茄炒软，再加入去皮切好的丝瓜。","Cook tomatoes until soft, then add peeled and chopped ridge gourd."],
+["加入椰香酱和盐，煮至丝瓜熟透。","Add coconut paste and salt, then cook until the gourd is tender."],
+["依次加入熟鹰嘴豆瓣、绿豆瓣和剩余咖喱叶。","Mix in cooked chana dal, moong dal and remaining curry leaves."]
+],
+tip:["可用普通丝瓜或西葫芦代替有棱丝瓜。","Smooth luffa or zucchini can replace ridge gourd."],
+minutes:30
+}
+];
+
+function bilingual(pair){
+return `<span class="zh">${pair[0]}</span><span class="en">${pair[1]}</span>`;
+}
+
+document.getElementById("recipes").innerHTML=recipes.map((r,i)=>`
+<article>
+<h2>${r.icon} ${bilingual([r.zh,r.en])}</h2>
+<details>
+<summary>${bilingual(["查看食谱","View recipe"])}</summary>
+<h3>${bilingual(["食材清单","Ingredients"])}</h3>
+${r.ingredients.map(x=>`<label><input type="checkbox"> ${bilingual(x)}</label>`).join("")}
+<h3>${bilingual(["烹饪步骤","Instructions"])}</h3>
+<ol>${r.steps.map(x=>`<li>${bilingual(x)}</li>`).join("")}</ol>
+<h3>${bilingual(["家庭小贴士","Cooking tips"])}</h3>
+<p>${bilingual(r.tip)}</p>
+${r.minutes?`<div class="timer">
+<strong>${bilingual(["计时器","Timer"])}</strong>
+<span id="timer${i}">${r.minutes}:00</span>
+<button onclick="startTimer(${i},${r.minutes})">${bilingual(["开始","Start"])}</button>
+<button onclick="resetTimer(${i},${r.minutes})">${bilingual(["重置","Reset"])}</button>
+</div>`:""}
+</details>
+</article>`).join("");
+
+function language(lang){
+document.body.className=lang;
+document.documentElement.lang=lang;
+}
+
+function searchRecipes(){
+const q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("article").forEach((el,i)=>{
+el.hidden=!JSON.stringify(recipes[i]).toLowerCase().includes(q);
+});
+}
+
+const timers={};
+function startTimer(i,min){
+clearInterval(timers[i]);
+const end=Date.now()+min*60000;
+function tick(){
+const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+document.getElementById("timer"+i).textContent=
+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+if(s===0){
+clearInterval(timers[i]);
+alert("时间到了！ Time is up!");
+}
+}
+tick();
+timers[i]=setInterval(tick,250);
+}
+function resetTimer(i,min){
+clearInterval(timers[i]);
+document.getElementById("timer"+i).textContent=min+":00";
+}
+</script>
+</body>
+</html>
