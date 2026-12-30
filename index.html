@@ -10,7 +10,6 @@
 body{margin:0;background:#f8f6ed;color:#344b38;font-family:Arial,sans-serif;line-height:1.8}
 header{text-align:center;background:#dce8d5;padding:40px 16px}
 h1{font-size:36px;margin:0}
-header p{margin:8px}
 main{max-width:900px;margin:auto;padding:18px}
 button,input{font:inherit}
 button{background:#456b48;color:white;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:4px}
@@ -26,6 +25,7 @@ summary{cursor:pointer;font-weight:bold}
 footer{text-align:center;padding:25px;font-size:13px}
 body.zh .en{display:none}
 body.en .zh{display:none}
+.ingredient-english{color:#687d69;font-size:14px}
 </style>
 </head>
 <body class="zh">
@@ -58,7 +58,7 @@ ingredients:[
 ["食用油 3茶匙","Oil, 3 tsp"],
 ["葫芦巴籽 ¼茶匙","Fenugreek seeds, ¼ tsp"],
 ["芥菜籽 ½茶匙","Mustard seeds, ½ tsp"],
-["去皮黑绿豆瓣 ½茶匙","Urad dal, ½ tsp"],
+["去皮黑豆瓣 ½茶匙","Urad dal, ½ tsp"],
 ["红辣椒 1根","Red chilli, 1"],
 ["新鲜椰肉 约5厘米一块","Fresh coconut, 2-inch piece"],
 ["盐 适量","Salt to taste"]
@@ -81,7 +81,7 @@ ingredients:[
 ["苋菜 1束","Amaranth, 1 bunch"],
 ["食用油 2茶匙","Oil, 2 tsp"],
 ["芥菜籽 ½茶匙","Mustard seeds, ½ tsp"],
-["去皮黑绿豆瓣 1茶匙","Urad dal, 1 tsp"],
+["去皮黑豆瓣 1茶匙","Urad dal, 1 tsp"],
 ["孜然籽 1茶匙","Cumin seeds, 1 tsp"],
 ["红辣椒 3根","Red chillies, 3"],
 ["Sambar香料粉 ½汤匙","Sambar powder, ½ tbsp"],
@@ -152,7 +152,7 @@ steps:[
 ["椰肉、孜然和辣椒打成粗酱。","Grind coconut, cumin and chillies into a coarse paste."],
 ["将熟蔬菜与椰香酱、酸奶、椰子油和咖喱叶拌匀，按需加入煮菜水。","Combine vegetables with coconut paste, yogurt, coconut oil and curry leaves. Add reserved water as needed."]
 ],
-tip:["辣木豆荚可用四季豆代替。酸奶可用罗望子水代替，成为纯素版本。","Replace drumstick pods with green beans. Use tamarind water instead of yogurt for a vegan version."],
+tip:["辣木豆荚可用四季豆或秋葵代替。酸奶可用罗望子水代替，成为纯素版本。","Replace drumstick pods with green beans or okra. Use tamarind water instead of yogurt for a vegan version."],
 minutes:10
 },
 {
@@ -190,13 +190,17 @@ function bilingual(pair){
 return `<span class="zh">${pair[0]}</span><span class="en">${pair[1]}</span>`;
 }
 
+function ingredientText(pair){
+return `<span class="zh">${pair[0]} <span class="ingredient-english">（${pair[1]}）</span></span><span class="en">${pair[1]}</span>`;
+}
+
 document.getElementById("recipes").innerHTML=recipes.map((r,i)=>`
 <article>
 <h2>${r.icon} ${bilingual([r.zh,r.en])}</h2>
 <details>
 <summary>${bilingual(["查看食谱","View recipe"])}</summary>
 <h3>${bilingual(["食材清单","Ingredients"])}</h3>
-${r.ingredients.map(x=>`<label><input type="checkbox"> ${bilingual(x)}</label>`).join("")}
+${r.ingredients.map(x=>`<label><input type="checkbox"> ${ingredientText(x)}</label>`).join("")}
 <h3>${bilingual(["烹饪步骤","Instructions"])}</h3>
 <ol>${r.steps.map(x=>`<li>${bilingual(x)}</li>`).join("")}</ol>
 <h3>${bilingual(["家庭小贴士","Cooking tips"])}</h3>
@@ -223,6 +227,7 @@ el.hidden=!JSON.stringify(recipes[i]).toLowerCase().includes(q);
 }
 
 const timers={};
+
 function startTimer(i,min){
 clearInterval(timers[i]);
 const end=Date.now()+min*60000;
@@ -238,6 +243,7 @@ alert("时间到了！ Time is up!");
 tick();
 timers[i]=setInterval(tick,250);
 }
+
 function resetTimer(i,min){
 clearInterval(timers[i]);
 document.getElementById("timer"+i).textContent=min+":00";
